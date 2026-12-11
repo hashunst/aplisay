@@ -131,3 +131,16 @@ Rules:
 | `tools/` | Admin and developer command-line tools |
 | `tests/` | Jest suites |
 | `docs/` | Documentation. Start at `docs/README.md` |
+
+---
+
+## Local notes (fork: hashunst/aplisay, branch `local-work`)
+
+- این clone برای پروژه‌ی «پاسخ‌گو» (pasokhgozar) استفاده می‌شود: `C:\Users\JEFPC\projects\pasokhgozar`.
+  Upstream: `upstream` → github.com/aplisay/aplisay · Fork: `origin` → github.com/hashunst/aplisay.
+- کار محلی روی branch `local-work` کامیت می‌شود (compose additions، hami agent functions،
+  `local-shims/`، SIP probes، `lib/models/local.js`). برای آپدیت: `git fetch upstream && git rebase upstream/main` روی همین branch.
+- استک مشترک با pasokhgozar: `C:\Users\JEFPC\projects\pasokhgozar-stack\` (compose include).
+- پل فاز بعد (تعریف‌شده در SPEC.md §17 پاسokhgozar): call hooks → webhook
+  `/api/public/aplisay-events` در pasokhgozar + کلید `APLISAY_API_KEY` در `.env` آن.
+- آرتیفکت‌های debug محلی (`call-logs-*.json`, `body-dump.json`) در `.gitignore` هستند.
