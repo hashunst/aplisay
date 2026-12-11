@@ -1,0 +1,172 @@
+[
+ {
+  "label": "q1-iter1",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1786,
+  "first_tool_ms": 2767,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2767,
+    "dur_ms": 2918
+   },
+   {
+    "tool": "graph_search",
+    "start_ms": 6332,
+    "dur_ms": 9
+   },
+   {
+    "tool": "graph_neighbors",
+    "start_ms": 7517,
+    "dur_ms": 104
+   }
+  ],
+  "firstVoice_ms": 9903,
+  "reply_audio_ms": 7477,
+  "reply_end_ms": 17360,
+  "connectMs": 78
+ },
+ {
+  "label": "q1-iter2",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1936,
+  "first_tool_ms": 2885,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2885,
+    "dur_ms": 3046
+   },
+   {
+    "tool": "graph_search",
+    "start_ms": 6621,
+    "dur_ms": 12
+   }
+  ],
+  "firstVoice_ms": 9553,
+  "reply_audio_ms": 9919,
+  "reply_end_ms": 19452,
+  "connectMs": 79
+ },
+ {
+  "label": "q1-iter3",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1690,
+  "first_tool_ms": 2721,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2721,
+    "dur_ms": 3558
+   },
+   {
+    "tool": "graph_search",
+    "start_ms": 7663,
+    "dur_ms": 405
+   }
+  ],
+  "firstVoice_ms": 11144,
+  "reply_audio_ms": 10359,
+  "reply_end_ms": 21483,
+  "connectMs": 76
+ },
+ {
+  "label": "q2-iter1",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1773,
+  "first_tool_ms": 3004,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 3004,
+    "dur_ms": 2659
+   },
+   {
+    "tool": "graph_node",
+    "start_ms": 6310,
+    "dur_ms": 11
+   }
+  ],
+  "firstVoice_ms": 9313,
+  "reply_audio_ms": 9320,
+  "reply_end_ms": 18613,
+  "connectMs": 79
+ },
+ {
+  "label": "q2-iter2",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1862,
+  "first_tool_ms": 2821,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2821,
+    "dur_ms": 2088
+   },
+   {
+    "tool": "graph_node",
+    "start_ms": 5733,
+    "dur_ms": 14
+   }
+  ],
+  "firstVoice_ms": 9874,
+  "reply_audio_ms": 10530,
+  "reply_end_ms": 20384,
+  "connectMs": 77
+ },
+ {
+  "label": "q2-iter3",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1790,
+  "first_tool_ms": 2805,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2805,
+    "dur_ms": 2082
+   },
+   {
+    "tool": "graph_node",
+    "start_ms": 5261,
+    "dur_ms": 10
+   }
+  ],
+  "firstVoice_ms": 9824,
+  "reply_audio_ms": 10710,
+  "reply_end_ms": 20514,
+  "connectMs": 126
+ },
+ {
+  "label": "q3-iter1",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1736,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3567,
+  "reply_audio_ms": 2290,
+  "reply_end_ms": 5837,
+  "connectMs": 84
+ },
+ {
+  "label": "q3-iter2",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1508,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3224,
+  "reply_audio_ms": 2870,
+  "reply_end_ms": 6074,
+  "connectMs": 127
+ },
+ {
+  "label": "q3-iter3",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1469,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3172,
+  "reply_audio_ms": 2730,
+  "reply_end_ms": 5882,
+  "connectMs": 127
+ }
+]

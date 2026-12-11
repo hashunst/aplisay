@@ -1,4 +1,7 @@
-# syntax=docker/dockerfile:1
+# NOTE: the `# syntax=docker/dockerfile:1` line was removed for this
+# self-hosted build: fetching that frontend image from Docker Hub is blocked
+# here. The built-in BuildKit frontend already supports the `--mount=type=secret`
+# RUN used below, so the build is unchanged in behaviour.
 
 # --------------------------------------------------------------------------
 # deps: the dependency layer. Both the CI test image and the runtime image

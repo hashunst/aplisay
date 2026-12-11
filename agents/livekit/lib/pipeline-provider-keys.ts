@@ -97,7 +97,12 @@ export function buildProviderPipelineStt(
     logger.info({ stage, model, formatting }, `${stage}: Deepgram STT settings ${JSON.stringify(formatting)}`);
   }
   const { wsBase, mipOptOut } = deepgramEndpoint();
-  if (wsBase || mipOptOut) logger.info({ stage, baseUrl: wsBase, mipOptOut }, `${stage}: Deepgram STT endpoint`);
+  // Self-hosted STT: a Deepgram-protocol WebSocket shim (local-shims/stt-shim.py) pointed at a
+  // local recognizer. Wins over the (EU-only) Deepgram endpoint when set.
+  const localStt = process.env.LOCAL_STT_BASE_URL?.trim();
+  if (localStt || wsBase || mipOptOut) {
+    logger.info({ stage, baseUrl: localStt ?? wsBase, mipOptOut }, `${stage}: Deepgram STT endpoint`);
+  }
   // Pass apiKey at construct time: the Deepgram plugin snapshots env in its module defaults when first imported.
   return new deepgram.STT({
     apiKey,
@@ -106,7 +111,7 @@ export function buildProviderPipelineStt(
     detectLanguage: false,
     // The plugin types endpointing as a number but sends `endpointing || false`, so false passes through.
     ...(formatting as { endpointing?: number }),
-    ...(wsBase ? { baseUrl: wsBase } : {}),
+    ...(localStt ? { baseUrl: localStt } : wsBase ? { baseUrl: wsBase } : {}),
     ...(mipOptOut ? { mipOptOut } : {}),
   });
 }
@@ -152,6 +157,27 @@ export function buildProviderPipelineLlm(
     });
   }
   if (plugin === "openai") {
+    // Self-hosted LLM: any model id listed in LIVEKIT_PIPELINE_LOCAL_MODELS runs on the
+    // local OpenAI-compatible server (LOCAL_LLM_BASE_URL) instead of api.openai.com.
+    const localModels = (process.env.LIVEKIT_PIPELINE_LOCAL_MODELS || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const localLlm = process.env.LOCAL_LLM_BASE_URL?.trim();
+    if (localLlm && localModels.some((m) => m === modelId || m === `${plugin}/${modelId}`)) {
+      // Reasoning models (e.g. qwen3.8) spend output tokens on reasoning_content before
+      // producing content. Give a generous budget (LOCAL_LLM_MAX_TOKENS, default 2048)
+      // or the reply can come back empty. Non-reasoning models stop early, so this is safe.
+      const maxTokens = parseInt(process.env.LOCAL_LLM_MAX_TOKENS?.trim() || "2048", 10);
+      return new openai.LLM({
+        model: modelId,
+        temperature,
+        strictToolSchema: false,
+        maxCompletionTokens: Number.isFinite(maxTokens) ? maxTokens : 2048,
+        baseURL: localLlm,
+        apiKey: process.env.LOCAL_LLM_API_KEY?.trim() || "local",
+      });
+    }
     return new openai.LLM({
       model: modelId,
       temperature,
@@ -259,10 +285,15 @@ export function buildProviderPipelineTts(agent: Agent): tts.TTS {
       ? voiceRaw.split(":").pop()!.trim()
       : voiceRaw;
     const speed = ttsSpeedFor(agent, "elevenlabs");
+    // Self-hosted TTS: an ElevenLabs-protocol HTTP shim (local-shims/tts-shim.py) pointed at a
+    // local synthesizer. The plugin keeps its default pcm_22050 encoding; the shim resamples.
+    const localTts = process.env.LOCAL_TTS_BASE_URL?.trim();
+    if (localTts) logger.info({ stage: "tts", baseUrl: localTts, voiceId: id || "local-voice" }, "tts: local TTS shim endpoint");
     return new elevenlabs.TTS({
-      voiceId: id,
+      voiceId: localTts ? id || "local-voice" : id,
       model: model as never,
       language: ttsPrimaryLanguage(agent),
+      ...(localTts ? { baseURL: localTts } : {}),
       // The plugin's type requires stability and similarity_boost; ElevenLabs does not.
       ...(speed !== undefined ? { voiceSettings: { speed } as elevenlabs.VoiceSettings } : {}),
     });

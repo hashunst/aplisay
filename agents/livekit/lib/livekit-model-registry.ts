@@ -50,13 +50,36 @@ export const LIVEKIT_REALTIME_MODEL_ROWS: ReadonlyArray<
  * STT–LLM–TTS via LiveKit Inference. Agent `options.stt` / `options.tts` select providers;
  * LLM id matches LiveKit Inference model strings.
  */
-export const LIVEKIT_PIPELINE_MODEL_ROWS = [
+const BUILTIN_PIPELINE_ROWS: ReadonlyArray<readonly [vendor: string, name: string, description: string]> = [
   ["openai", "gpt-4o-mini", "OpenAI GPT-4o mini (LiveKit pipeline)"],
   ["openai", "gpt-4o", "OpenAI GPT-4o (LiveKit pipeline)"],
   ["openai", "gpt-5-mini", "OpenAI GPT-5 mini (LiveKit pipeline)"],
   ["google", "gemini-2.5-flash", "Google Gemini 2.5 Flash (LiveKit pipeline)"],
   ["google", "gemini-2.0-flash", "Google Gemini 2.0 Flash (LiveKit pipeline)"],
-] as const;
+];
+
+/**
+ * Self-hosted pipeline models, one per entry, `vendor/modelId` (or bare `modelId`
+ * for openai). These rows are what let a local OpenAI-compatible model (see
+ * LOCAL_LLM_BASE_URL in pipeline-provider-keys.ts) join the roster; the same
+ * ids gate the local STT/TTS/LLM overrides in that file.
+ */
+const LOCAL_PIPELINE_ROWS: ReadonlyArray<readonly [vendor: string, name: string, description: string]> =
+  (process.env.LIVEKIT_PIPELINE_LOCAL_MODELS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((id) => {
+      const slash = id.indexOf("/");
+      const vendor = slash > 0 ? id.slice(0, slash) : "openai";
+      const name = slash > 0 ? id.slice(slash + 1) : id;
+      return [vendor, name, `${name} (self-hosted, LiveKit pipeline)`] as const;
+    });
+
+export const LIVEKIT_PIPELINE_MODEL_ROWS: ReadonlyArray<readonly [vendor: string, name: string, description: string]> = [
+  ...BUILTIN_PIPELINE_ROWS,
+  ...LOCAL_PIPELINE_ROWS,
+];
 
 /**
  * Deprecated model ids kept RESOLVABLE for agents already saved on them, mapped

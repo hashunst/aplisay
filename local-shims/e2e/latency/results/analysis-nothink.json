@@ -1,0 +1,101 @@
+[
+ {
+  "label": "q1-iter1",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 3212,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 5158,
+  "reply_audio_ms": 3020,
+  "reply_end_ms": 8158,
+  "connectMs": 81
+ },
+ {
+  "label": "q1-iter2",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1854,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 4530,
+  "reply_audio_ms": 5660,
+  "reply_end_ms": 10170,
+  "connectMs": 81
+ },
+ {
+  "label": "q1-iter3",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1792,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 4992,
+  "reply_audio_ms": 8521,
+  "reply_end_ms": 13493,
+  "connectMs": 78
+ },
+ {
+  "label": "q2-iter1",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 2288,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 5241,
+  "reply_audio_ms": 4460,
+  "reply_end_ms": 9681,
+  "connectMs": 79
+ },
+ {
+  "label": "q2-iter2",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1610,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 4642,
+  "reply_audio_ms": 4920,
+  "reply_end_ms": 9542,
+  "connectMs": 128
+ },
+ {
+  "label": "q2-iter3",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 2385,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 4822,
+  "reply_audio_ms": 2611,
+  "reply_end_ms": 7413,
+  "connectMs": 79
+ },
+ {
+  "label": "q3-iter1",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1987,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3591,
+  "reply_audio_ms": 2790,
+  "reply_end_ms": 6361,
+  "connectMs": 80
+ },
+ {
+  "label": "q3-iter2",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1409,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 2602,
+  "reply_audio_ms": 1120,
+  "reply_end_ms": 3702,
+  "connectMs": 78
+ },
+ {
+  "label": "q3-iter3",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1737,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 2939,
+  "reply_audio_ms": 1120,
+  "reply_end_ms": 4039,
+  "connectMs": 81
+ }
+]

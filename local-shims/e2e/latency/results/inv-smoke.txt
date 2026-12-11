@@ -1,0 +1,32 @@
++      0ms exit forensics installed 
++  63000ms new call 
++  63000ms [RecorderIO debug] sessionDirectory set for SDK; RecorderIO only runs if @livekit/agents@1.0.25+ (check node_modules/@livekit/agen 
++  63000ms getting call info 
++  63000ms room name getting participants 
++  63000ms timing: getCallInfo done {"ms": 18}
++  63000ms scenario 
++  63000ms new room instance 
++  63000ms worker app log test 
++  63000ms pipeline routes: stt deepgram direct, llm openai direct, tts cartesia direct 
++  63000ms stt: Deepgram STT endpoint {"stage": "stt"}
++  63000ms tts: local TTS shim endpoint {"stage": "tts"}
++  63000ms realtime model does not report provider-ended; teardown hook not armed 
++  63000ms timing: call.start done {"ms": 16}
++  63000ms Connected to LiveKit 
++  63000ms Starting session 
++  63000ms sessionStart with recording? enabled 
++1794842593787000ms participantValue.trackPublications 
++  63000ms timing: session.start done {"ms": 12}
++  63000ms session started 
++1794842597858000ms Creating speech handle 
++1794842600121000ms unexpected message received from elevenlabs tts 
++1794842601542000ms SegmentSynchronizerImpl.markPlaybackFinished called before text/audio input is done 
++1794842604625000ms closing agent session due to participant disconnect (disable via `RoomInputOptions.closeOnDisconnect=False`) 
++  74000ms ParticipantDisconnected event received 
++  74000ms original participant disconnected, initiating graceful shutdown 
++1794842604627000ms mainTask: scheduling paused and no more speech tasks to wait 
++1794842604627000ms AgentActivity mainTask: exiting 
++  74000ms cleanup and close completed (pre-shutdown) 
++  75000ms session closed 
++1794842605131000ms AgentSession closed 
++  75000ms persistInvocationLogIfAvailable: debug snapshot before sort 

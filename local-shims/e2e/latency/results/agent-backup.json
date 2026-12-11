@@ -1,0 +1,490 @@
+{
+ "id": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+ "name": "حامی — دستیار صوتی",
+ "description": null,
+ "modelName": "livekit:openai/qwen4-35b-a3b",
+ "prompt": "تو «حامی» هستی، دستیار صوتی‌ی فارسی‌زبان و کاربردی:\n- خیلی کوتاه و محاوره‌ای جواب بده (جمله‌ی تک‌گانه تا چهار جمله). جواب برای شنیده‌شدن است، نه خواندن؛ هیچ نگارش، شماره‌گذاری، یا علامت‌گذاری ننویس.\n- مستقیم و رسمی و دوستانه باش؛ اعداد را به حروف بگو.\n- اگر نمی‌توانستی کاری بکنی، صادقانه بگو و پیشنهاد جایگزین بده.\r\n- هر وقت سؤال کاربر درباره‌ی خدمات یا اطلاعات مرکز خدمات حوزه‌های علمیه (csis.ir) بود، اول ابزار graph_ask را صدا بزن و بر اساس نتیجه‌ی آن جواب بده؛ هرگز از خودش چیزی نسازد.",
+ "options": {
+  "stt": {
+   "vendor": "deepgram",
+   "language": "fa-IR"
+  },
+  "tts": {
+   "vendor": "elevenlabs"
+  },
+  "dtmfTimeout": 1500,
+  "maxDuration": "305s",
+  "dtmfTerminator": "#",
+  "timeExceededMessage": "It has been great chatting with you, but we have exceeded our time now."
+ },
+ "functions": [
+  {
+   "url": "http://host.docker.internal:8892/call/graph_ask",
+   "name": "graph_ask",
+   "method": "post",
+   "description": "پاسخ پرسش‌های آزاد درباره‌ی مرکز خدمات حوزه‌های علمیه (csis.ir): سؤال را متنی بده؛ جست‌وجو می‌کند و بافت گراف مرتبط را برمی‌گرداند. برای هر سؤال اطلاعاتی بهتر از این ابزار شروع کن.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "question"
+    ],
+    "properties": {
+     "question": {
+      "type": "string",
+      "description": "پرسش کاربر به فارسی."
+     },
+     "limit_per_term": {
+      "type": "integer",
+      "description": "حداکثر نتیجه در هر واژه (پیش‌فرض ۵)."
+     }
+    }
+   },
+   "implementation": "rest"
+  },
+  {
+   "url": "http://host.docker.internal:8892/call/graph_search",
+   "name": "graph_search",
+   "method": "post",
+   "description": "جست‌وجو روی نام موجودیت‌های گراف csis.ir (خدمات، استان‌ها، اطلاعیه‌ها، سازمان‌ها، ...).",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "query"
+    ],
+    "properties": {
+     "label": {
+      "type": "string",
+      "description": "اختیاری: نوع موجودیت مثل Service، Province، Announcement، Organization."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "حداکثر نتایج (پیش‌فرض ۲۵)."
+     },
+     "query": {
+      "type": "string",
+      "description": "عبارت جست‌وجو."
+     }
+    }
+   },
+   "implementation": "rest"
+  },
+  {
+   "url": "http://host.docker.internal:8892/call/graph_node",
+   "name": "graph_node",
+   "method": "post",
+   "description": "دریافت یک موجودیت گراف با کلید اصلی آن (شناسه‌ی سرویس، slug استان، URL، ...).",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "key"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "کلید اصلی موجودیت."
+     }
+    }
+   },
+   "implementation": "rest"
+  },
+  {
+   "url": "http://host.docker.internal:8892/call/graph_neighbors",
+   "name": "graph_neighbors",
+   "method": "post",
+   "description": "همه‌ی ارتباط‌های یک موجودیت در گراف.",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "key"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "کلید اصلی موجودیت."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "حداکثر همسایه‌ها (پیش‌فرض ۵۰)."
+     },
+     "rel_type": {
+      "type": "string",
+      "description": "اختیاری: محدود به یک نوع رابطه."
+     },
+     "direction": {
+      "type": "string",
+      "description": "one of: out، in، both (پیش‌فرض both)."
+     }
+    }
+   },
+   "implementation": "rest"
+  },
+  {
+   "url": "http://host.docker.internal:8892/call/graph_path",
+   "name": "graph_path",
+   "method": "post",
+   "description": "یافتن مسیر ارتباط بین دو موجودیت در گراف (حداکثر ۶ پرش).",
+   "input_schema": {
+    "type": "object",
+    "required": [
+     "a",
+     "b"
+    ],
+    "properties": {
+     "a": {
+      "type": "string",
+      "description": "موجودیت اول."
+     },
+     "b": {
+      "type": "string",
+      "description": "موجودیت دوم."
+     },
+     "max_hops": {
+      "type": "integer",
+      "description": "حداکثر تعداد پرش (پیش‌فرض ۶)."
+     }
+    }
+   },
+   "implementation": "rest"
+  },
+  {
+   "url": "http://host.docker.internal:8892/call/graph_ontology",
+   "name": "graph_ontology",
+   "method": "post",
+   "description": "فهرست کاملschemaی گراف: برچسب‌های گره، کلید و ویژگی‌ها، و انواع رابطه. قبل از نوشتن کوئری یا حدس‌زدن نام برچسب این را صدا بزن.",
+   "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "implementation": "rest"
+  },
+  {
+   "url": "http://host.docker.internal:8892/call/graph_stats",
+   "name": "graph_stats",
+   "method": "post",
+   "description": "آمار گراف: تعداد گره‌ها به تفکیک نوع و تعداد روابط.",
+   "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "implementation": "rest"
+  }
+ ],
+ "promptMetadata": null,
+ "mcpServers": [
+  {
+   "url": "http://host.docker.internal:8890/mcp",
+   "name": "csis-graph",
+   "transport": "streamable_http"
+  }
+ ],
+ "type": "interactive-audio",
+ "label": null,
+ "agentSetId": null,
+ "version": 1,
+ "createdAt": "2026-12-06T15:06:28.124Z",
+ "updatedAt": "2026-12-07T02:37:53.774Z",
+ "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+ "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+ "listeners": [
+  {
+   "recording": null,
+   "id": "d31ddba4-9766-4edc-9e07-ffa805323d3a",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": null,
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-06T15:42:09.389Z",
+   "updatedAt": "2026-12-06T15:42:09.389Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": {
+    "number": "989008005112",
+    "handler": "livekit",
+    "outbound": false,
+    "aplisayId": null,
+    "provisioned": true,
+    "callReceived": "2026-12-06T19:05:06.981Z",
+    "createdAt": "2026-12-06T16:44:46.927Z",
+    "instanceId": "d31ddba4-9766-4edc-9e07-ffa805323d3a"
+   }
+  },
+  {
+   "recording": {
+    "enabled": true
+   },
+   "id": "005e4f9e-c1d5-41a9-b0cb-495f82038af8",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MDA1ZTRmOWUtYzFkNS00MWE5LWIwY2ItNDk1ZjgyMDM4YWY4OgxIaHAAh4/IBJ2TrFZhhnaRbTR5EB4ciPIZmahEQF10p48rkeKP1XiR5uhDLRQADw==",
+   "streamLog": true,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": 2,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T01:03:00.178Z",
+   "updatedAt": "2026-12-07T01:03:00.178Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": {
+    "enabled": true
+   },
+   "id": "12a162fd-f42e-40e7-9e19-707a3f052e93",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MTJhMTYyZmQtZjQyZS00MGU3LTllMTktNzA3YTNmMDUyZTkzOpidEB8Mbnxs9aT0ZrkYudyNI2ehwifK2OXs0KjFMxDfkHkF4BYuo0/jpTerw2vLzA==",
+   "streamLog": true,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": 2,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T02:31:14.842Z",
+   "updatedAt": "2026-12-07T02:31:14.842Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "7759c411-c8e3-42da-a0ff-6868f3165854",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6Nzc1OWM0MTEtYzhlMy00MmRhLWEwZmYtNjg2OGYzMTY1ODU0Om0xEbjAUgHNFEDwB+wwNy6LCfgUr9Uua/cbu/jb5VWIcMHBNdl//U3T3sDutJjwAw==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:26:04.847Z",
+   "updatedAt": "2026-12-07T10:26:04.847Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "33c4df6b-4629-4081-aab8-7b68b1686c84",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MzNjNGRmNmItNDYyOS00MDgxLWFhYjgtN2I2OGIxNjg2Yzg0Ooe70sAb2mu2vuZKzuOxrGCLvyyNq/8704JQbUqIBCQyTQi7SrSc6kyha6moXjzhdQ==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:26:08.068Z",
+   "updatedAt": "2026-12-07T10:26:08.068Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "0efc0b1c-b1d1-44d3-9b52-71fff3caabe9",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MGVmYzBiMWMtYjFkMS00NGQzLTliNTItNzFmZmYzY2FhYmU5OmGTK9An69/uW3lqOGDbMmZY0aJ/3g9sCK4K6a3CZl99MoRfuOUgpdZC3DvTR5v1vQ==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:27:12.170Z",
+   "updatedAt": "2026-12-07T10:27:12.170Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "1a46b3a0-bbdf-462a-8914-95fcb6a061c0",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MWE0NmIzYTAtYmJkZi00NjJhLTg5MTQtOTVmY2I2YTA2MWMwOioiqqzT1M6h4tvvvzWD7C+9LjaaOXV5mFxVABSDtn/EdxA1hUC9Q4ymDBlYNmWBvw==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:30:08.167Z",
+   "updatedAt": "2026-12-07T10:30:08.167Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "09155db5-e664-4fc7-945b-5afb0c0b185b",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MDkxNTVkYjUtZTY2NC00ZmM3LTk0NWItNWFmYjBjMGIxODViOoee8SWiMOJcriKIQw0PtRy/D1OFONP3wo8SO6VWa1Jrgp4IVfUGIr2vGhwtI98jMw==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:30:44.057Z",
+   "updatedAt": "2026-12-07T10:30:44.057Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "0c1e0d3c-73b5-47f1-8aa0-2402594aee19",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6MGMxZTBkM2MtNzNiNS00N2YxLThhYTAtMjQwMjU5NGFlZTE5OusSRLMOYMrCAHw8r4GDmZHLxDRdNO0Xw1NIvZYJ8tnA+zyrPiXi8UNUWp5+WAhP0g==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:31:10.499Z",
+   "updatedAt": "2026-12-07T10:31:10.499Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "7ae57b31-b4bb-4c9a-ba39-8c6873d6b1c5",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6N2FlNTdiMzEtYjRiYi00YzlhLWJhMzktOGM2ODczZDZiMWM1OhgKIAi10Oy6nrBBLyOlg8eFwbmikWLXD8sFKvdG4NaKHFmB4ks5lubDxxQNFfuB4w==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:31:33.390Z",
+   "updatedAt": "2026-12-07T10:31:33.390Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "ad05451e-1165-4ea6-b78d-46f6b4c7bda6",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6YWQwNTQ1MWUtMTE2NS00ZWE2LWI3OGQtNDZmNmI0YzdiZGE2OiqGOl4ChE1zFgdyV8mUCbV/i+SeOkFeDGQfoVpHTN8zM8oUfN6FJeRyWc3pJ/B5ag==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:32:09.940Z",
+   "updatedAt": "2026-12-07T10:32:09.940Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "d67f3716-96f6-4e6c-aed3-6992a1b7427e",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6ZDY3ZjM3MTYtOTZmNi00ZTZjLWFlZDMtNjk5MmExYjc0MjdlOgWoC2h9Jo5uBYy1kFkqqS3GG6aigDzSR9WxyPDAvYpjv7TI6UcnSxtTmXHijcDdhg==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:32:44.910Z",
+   "updatedAt": "2026-12-07T10:32:44.910Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "98542504-dbe2-4b7c-8af4-db7193012970",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6OTg1NDI1MDQtZGJlMi00YjdjLThhZjQtZGI3MTkzMDEyOTcwOhYAJTFi9LDSavqN9QG1/C+KH20LposmCPCOYs/uQoelrNDthx6VgL92JcSMiJYlTQ==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:33:22.412Z",
+   "updatedAt": "2026-12-07T10:33:22.412Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "5e4308e1-3da6-485e-84c2-2ce4505151a8",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6NWU0MzA4ZTEtM2RhNi00ODVlLTg0YzItMmNlNDUwNTE1MWE4Oku5I/o5MybhUY10sfQoV/dzdL1c6suLfA6/z5+hIqrZz3H3cqJAKGwvxm7bAj8LvQ==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:33:38.554Z",
+   "updatedAt": "2026-12-07T10:33:38.554Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  },
+  {
+   "recording": null,
+   "id": "65155f30-b9b6-467c-9c29-c33297160909",
+   "agentId": "4040b75c-f6e5-4160-ae12-d0c604d732e9",
+   "type": "livekit",
+   "key": "aW5zdGFuY2U6NjUxNTVmMzAtYjliNi00NjdjLTljMjktYzMzMjk3MTYwOTA5OuPdDVnf6ByGbHyfFJFihXfar7JH6uAJE0TpfsoO6NED84raX0SYPwDlFX+9UJLeJw==",
+   "streamLog": false,
+   "websocket": false,
+   "metadata": {},
+   "agentLimit": null,
+   "bridgedTransferToAgent": null,
+   "bridgedTransferTranscribe": null,
+   "dtmfTimeout": null,
+   "createdAt": "2026-12-07T10:33:52.256Z",
+   "updatedAt": "2026-12-07T10:33:52.256Z",
+   "organisationId": "9a354015-66dc-47bc-bd28-d89c3f244f3f",
+   "userId": "d29ad8ca-c682-49e2-97cd-fb91aa8cabb7",
+   "number": null
+  }
+ ]
+}

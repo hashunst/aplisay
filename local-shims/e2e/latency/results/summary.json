@@ -1,0 +1,239 @@
+{
+ "overallStartIso": "2026-12-07T11:53:28.554Z",
+ "results": [
+  {
+   "label": "q1-iter1",
+   "question": "خدمات مرکز در مورد سلامت چیست",
+   "callId": "f4761ac1-6bd8-4ada-966e-5e99cd0d9730",
+   "wallMs": 17391,
+   "connectMs": 79,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644408894,
+   "speechEndEpochMs": 1796644412196,
+   "pushEndOffsetMs": 4399,
+   "speechEndOffsetWallMs": 3302,
+   "loudFrames": 539,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 4332,
+   "firstVoiceLatencyFromPushEndMs": 3235,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 4332,
+     "durMs": 6069,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 10381,
+   "totalReplyAudioMs": 6069
+  },
+  {
+   "label": "q1-iter2",
+   "question": "خدمات مرکز در مورد سلامت چیست",
+   "callId": "3936c8ab-200b-431f-8138-e225b549b592",
+   "wallMs": 15827,
+   "connectMs": 79,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644428245,
+   "speechEndEpochMs": 1796644431548,
+   "pushEndOffsetMs": 4399,
+   "speechEndOffsetWallMs": 3303,
+   "loudFrames": 436,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 3960,
+   "firstVoiceLatencyFromPushEndMs": 2864,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 3960,
+     "durMs": 4971,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 8911,
+   "totalReplyAudioMs": 4971
+  },
+  {
+   "label": "q1-iter3",
+   "question": "خدمات مرکز در مورد سلامت چیست",
+   "callId": "7c50172c-429d-459a-bb1a-34a3e9a8ffad",
+   "wallMs": 18394,
+   "connectMs": 129,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644446088,
+   "speechEndEpochMs": 1796644449439,
+   "pushEndOffsetMs": 4443,
+   "speechEndOffsetWallMs": 3351,
+   "loudFrames": 511,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 5293,
+   "firstVoiceLatencyFromPushEndMs": 4201,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 5293,
+     "durMs": 6080,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 11353,
+   "totalReplyAudioMs": 6080
+  },
+  {
+   "label": "q2-iter1",
+   "question": "شماره تماس در مورد بیمه",
+   "callId": "abf371a8-340b-452b-9d11-c853d15c3d6f",
+   "wallMs": 28932,
+   "connectMs": 77,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644466495,
+   "speechEndEpochMs": 1796644468955,
+   "pushEndOffsetMs": 3492,
+   "speechEndOffsetWallMs": 2460,
+   "loudFrames": 896,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 11634,
+   "firstVoiceLatencyFromPushEndMs": 10602,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 11634,
+     "durMs": 11030,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 22644,
+   "totalReplyAudioMs": 11030
+  },
+  {
+   "label": "q2-iter2",
+   "question": "شماره تماس در مورد بیمه",
+   "callId": "b33377f1-f8bb-4649-b0cb-bdf1d72ae1a0",
+   "wallMs": 11427,
+   "connectMs": 79,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644497427,
+   "speechEndEpochMs": 1796644499888,
+   "pushEndOffsetMs": 3495,
+   "speechEndOffsetWallMs": 2461,
+   "loudFrames": 95,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 3912,
+   "firstVoiceLatencyFromPushEndMs": 2878,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 3912,
+     "durMs": 1351,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 5243,
+   "totalReplyAudioMs": 1351
+  },
+  {
+   "label": "q2-iter3",
+   "question": "شماره تماس در مورد بیمه",
+   "callId": "210ef13d-3be4-419b-94d8-7ae02a770b75",
+   "wallMs": 10416,
+   "connectMs": 77,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644510868,
+   "speechEndEpochMs": 1796644513328,
+   "pushEndOffsetMs": 3495,
+   "speechEndOffsetWallMs": 2460,
+   "loudFrames": 101,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 3153,
+   "firstVoiceLatencyFromPushEndMs": 2118,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 3153,
+     "durMs": 1351,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 4484,
+   "totalReplyAudioMs": 1351
+  },
+  {
+   "label": "q3-iter1",
+   "question": "اسمت چیه",
+   "callId": "5367ce39-e305-444d-bf5d-4b2a9e3a4de6",
+   "wallMs": 11595,
+   "connectMs": 76,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644523275,
+   "speechEndEpochMs": 1796644524954,
+   "pushEndOffsetMs": 2690,
+   "speechEndOffsetWallMs": 1679,
+   "loudFrames": 223,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 3555,
+   "firstVoiceLatencyFromPushEndMs": 2544,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 3555,
+     "durMs": 2819,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 6354,
+   "totalReplyAudioMs": 2819
+  },
+  {
+   "label": "q3-iter2",
+   "question": "اسمت چیه",
+   "callId": "a5e5e33c-1368-4c74-9e14-9f4cb4f5dd8e",
+   "wallMs": 11594,
+   "connectMs": 81,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644536884,
+   "speechEndEpochMs": 1796644538568,
+   "pushEndOffsetMs": 2692,
+   "speechEndOffsetWallMs": 1684,
+   "loudFrames": 225,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 3530,
+   "firstVoiceLatencyFromPushEndMs": 2522,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 3530,
+     "durMs": 2890,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 6400,
+   "totalReplyAudioMs": 2890
+  },
+  {
+   "label": "q3-iter3",
+   "question": "اسمت چیه",
+   "callId": "4a81e105-c2b5-462f-812d-97819b62fb0e",
+   "wallMs": 11662,
+   "connectMs": 125,
+   "rmsTh": 250,
+   "t0EpochMs": 1796644550493,
+   "speechEndEpochMs": 1796644552221,
+   "pushEndOffsetMs": 2739,
+   "speechEndOffsetWallMs": 1728,
+   "loudFrames": 220,
+   "replySegments": 1,
+   "firstVoiceLatencyMs": 3355,
+   "firstVoiceLatencyFromPushEndMs": 2344,
+   "speechStarts": [
+    {
+     "seg": 1,
+     "startOffsetMs": 3355,
+     "durMs": 2890,
+     "gapBeforeMs": null
+    }
+   ],
+   "replyEndMs": 6225,
+   "totalReplyAudioMs": 2890
+  }
+ ]
+}

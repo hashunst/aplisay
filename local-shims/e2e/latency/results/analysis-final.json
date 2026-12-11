@@ -1,0 +1,119 @@
+[
+ {
+  "label": "q1-iter1",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1832,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 4332,
+  "reply_audio_ms": 6069,
+  "reply_end_ms": 10381,
+  "connectMs": 79
+ },
+ {
+  "label": "q1-iter2",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 1638,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3960,
+  "reply_audio_ms": 4971,
+  "reply_end_ms": 8911,
+  "connectMs": 79
+ },
+ {
+  "label": "q1-iter3",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 2340,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 5293,
+  "reply_audio_ms": 6080,
+  "reply_end_ms": 11353,
+  "connectMs": 129
+ },
+ {
+  "label": "q2-iter1",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 2504,
+  "first_tool_ms": 3407,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 3407,
+    "dur_ms": 4914
+   }
+  ],
+  "firstVoice_ms": 11634,
+  "reply_audio_ms": 11030,
+  "reply_end_ms": 22644,
+  "connectMs": 77
+ },
+ {
+  "label": "q2-iter2",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 2144,
+  "first_tool_ms": 3328,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 3328,
+    "dur_ms": 3616
+   }
+  ],
+  "firstVoice_ms": 3912,
+  "reply_audio_ms": 1351,
+  "reply_end_ms": 5243,
+  "connectMs": 79
+ },
+ {
+  "label": "q2-iter3",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1497,
+  "first_tool_ms": 2606,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2606,
+    "dur_ms": 3195
+   }
+  ],
+  "firstVoice_ms": 3153,
+  "reply_audio_ms": 1351,
+  "reply_end_ms": 4484,
+  "connectMs": 77
+ },
+ {
+  "label": "q3-iter1",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1696,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3555,
+  "reply_audio_ms": 2819,
+  "reply_end_ms": 6354,
+  "connectMs": 76
+ },
+ {
+  "label": "q3-iter2",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1531,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3530,
+  "reply_audio_ms": 2890,
+  "reply_end_ms": 6400,
+  "connectMs": 81
+ },
+ {
+  "label": "q3-iter3",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1502,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3355,
+  "reply_audio_ms": 2890,
+  "reply_end_ms": 6225,
+  "connectMs": 125
+ }
+]

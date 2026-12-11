@@ -1,0 +1,154 @@
+[
+  {
+    "name": "graph_ask",
+    "description": "پاسخ پرسش‌های آزاد درباره‌ی مرکز خدمات حوزه‌های علمیه (csis.ir): سؤال را متنی بده؛ جست‌وجو می‌کند و بافت گراف مرتبط را برمی‌گرداند. برای هر سؤال اطلاعاتی بهتر از این ابزار شروع کن.",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_ask",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "پرسش کاربر به فارسی."
+        },
+        "limit_per_term": {
+          "type": "integer",
+          "description": "حداکثر نتیجه در هر واژه (پیش‌فرض ۵)."
+        }
+      },
+      "required": [
+        "question"
+      ]
+    }
+  },
+  {
+    "name": "graph_search",
+    "description": "جست‌وجو روی نام موجودیت‌های گراف csis.ir (خدمات، استان‌ها، اطلاعیه‌ها، سازمان‌ها، ...).",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_search",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "عبارت جست‌وجو."
+        },
+        "label": {
+          "type": "string",
+          "description": "اختیاری: نوع موجودیت مثل Service، Province، Announcement، Organization."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "حداکثر نتایج (پیش‌فرض ۲۵)."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  },
+  {
+    "name": "graph_node",
+    "description": "دریافت یک موجودیت گراف با کلید اصلی آن (شناسه‌ی سرویس، slug استان، URL، ...).",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_node",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "کلید اصلی موجودیت."
+        }
+      },
+      "required": [
+        "key"
+      ]
+    }
+  },
+  {
+    "name": "graph_neighbors",
+    "description": "همه‌ی ارتباط‌های یک موجودیت در گراف.",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_neighbors",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "کلید اصلی موجودیت."
+        },
+        "rel_type": {
+          "type": "string",
+          "description": "اختیاری: محدود به یک نوع رابطه."
+        },
+        "direction": {
+          "type": "string",
+          "description": "one of: out، in، both (پیش‌فرض both)."
+        },
+        "limit": {
+          "type": "integer",
+          "description": "حداکثر همسایه‌ها (پیش‌فرض ۵۰)."
+        }
+      },
+      "required": [
+        "key"
+      ]
+    }
+  },
+  {
+    "name": "graph_path",
+    "description": "یافتن مسیر ارتباط بین دو موجودیت در گراف (حداکثر ۶ پرش).",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_path",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "string",
+          "description": "موجودیت اول."
+        },
+        "b": {
+          "type": "string",
+          "description": "موجودیت دوم."
+        },
+        "max_hops": {
+          "type": "integer",
+          "description": "حداکثر تعداد پرش (پیش‌فرض ۶)."
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "graph_ontology",
+    "description": "فهرست کاملschemaی گراف: برچسب‌های گره، کلید و ویژگی‌ها، و انواع رابطه. قبل از نوشتن کوئری یا حدس‌زدن نام برچسب این را صدا بزن.",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_ontology",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "graph_stats",
+    "description": "آمار گراف: تعداد گره‌ها به تفکیک نوع و تعداد روابط.",
+    "implementation": "rest",
+    "method": "post",
+    "url": "http://host.docker.internal:8892/call/graph_stats",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  }
+]

@@ -1,0 +1,137 @@
+[
+ {
+  "label": "q1-iter1",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 5377,
+  "first_tool_ms": 6649,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 6649,
+    "dur_ms": 3013
+   }
+  ],
+  "firstVoice_ms": 13532,
+  "reply_audio_ms": 9620,
+  "reply_end_ms": 23132,
+  "connectMs": 147
+ },
+ {
+  "label": "q1-iter2",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 2204,
+  "first_tool_ms": 3115,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 3115,
+    "dur_ms": 2659
+   }
+  ],
+  "firstVoice_ms": 9357,
+  "reply_audio_ms": 10889,
+  "reply_end_ms": 20226,
+  "connectMs": 129
+ },
+ {
+  "label": "q1-iter3",
+  "question": "خدمات مرکز در مورد سلامت چیست",
+  "stt_final_ms": 2101,
+  "first_tool_ms": 2982,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2982,
+    "dur_ms": 2651
+   }
+  ],
+  "firstVoice_ms": 9413,
+  "reply_audio_ms": 10099,
+  "reply_end_ms": 19492,
+  "connectMs": 127
+ },
+ {
+  "label": "q2-iter1",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1711,
+  "first_tool_ms": 2581,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2581,
+    "dur_ms": 3525
+   }
+  ],
+  "firstVoice_ms": 10379,
+  "reply_audio_ms": 12258,
+  "reply_end_ms": 22617,
+  "connectMs": 82
+ },
+ {
+  "label": "q2-iter2",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1805,
+  "first_tool_ms": 2784,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2784,
+    "dur_ms": 2344
+   }
+  ],
+  "firstVoice_ms": 9057,
+  "reply_audio_ms": 10968,
+  "reply_end_ms": 20005,
+  "connectMs": 123
+ },
+ {
+  "label": "q2-iter3",
+  "question": "شماره تماس در مورد بیمه",
+  "stt_final_ms": 1693,
+  "first_tool_ms": 2631,
+  "tools": [
+   {
+    "tool": "graph_ask",
+    "start_ms": 2631,
+    "dur_ms": 2280
+   }
+  ],
+  "firstVoice_ms": 9214,
+  "reply_audio_ms": 12929,
+  "reply_end_ms": 22123,
+  "connectMs": 126
+ },
+ {
+  "label": "q3-iter1",
+  "question": "اسمت چیه",
+  "stt_final_ms": 2089,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 4144,
+  "reply_audio_ms": 2649,
+  "reply_end_ms": 6773,
+  "connectMs": 76
+ },
+ {
+  "label": "q3-iter2",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1405,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3411,
+  "reply_audio_ms": 2480,
+  "reply_end_ms": 5871,
+  "connectMs": 129
+ },
+ {
+  "label": "q3-iter3",
+  "question": "اسمت چیه",
+  "stt_final_ms": 1578,
+  "first_tool_ms": null,
+  "tools": [],
+  "firstVoice_ms": 3329,
+  "reply_audio_ms": 3130,
+  "reply_end_ms": 6439,
+  "connectMs": 81
+ }
+]

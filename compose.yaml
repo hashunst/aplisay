@@ -153,6 +153,18 @@ services:
       SHARED_API_TOKEN: ${SHARED_API_TOKEN:?run scripts/compose-setup.sh}
       NUM_IDLE_PROCESSES: ${NUM_IDLE_PROCESSES:-1}
       RECORDING_STORAGE_PATH: ${RECORDING_STORAGE_PATH:-file:///data/recordings}
+      # ── Local voice pipeline: provider-key mode pointed at local shims ──
+      # STT: Deepgram-protocol WS shim on jefbox -> nemotron
+      LIVEKIT_PIPELINE_USE_PROVIDER_KEYS: "1"
+      DEEPGRAM_API_KEY: local-stt-shim
+      LOCAL_STT_BASE_URL: ${LOCAL_STT_BASE_URL:-ws://stt-relay:8106}
+      # LLM: local OpenAI-compatible server on this host
+      OPENAI_API_KEY: local-llm-shim
+      LOCAL_LLM_BASE_URL: ${LOCAL_LLM_BASE_URL:-http://host.docker.internal:8901/v1}
+      LOCAL_LLM_API_KEY: ${LOCAL_API_KEY:-a}
+      # TTS: ElevenLabs-protocol HTTP shim on this host -> Pocket-TTS
+      ELEVEN_API_KEY: local-tts-shim
+      LOCAL_TTS_BASE_URL: ${LOCAL_TTS_BASE_URL:-http://tts-shim:8105}
     volumes:
       - recordings:/data/recordings
     depends_on:
@@ -160,6 +172,62 @@ services:
         condition: service_started
       api:
         condition: service_healthy
+      tts-shim:
+        condition: service_started
+      stt-relay:
+        condition: service_started
+    restart: unless-stopped
+    logging: *logging
+
+  # ── local voice pipeline shims (protocol translators) ─────────────────────
+  # tts-shim: ElevenLabs-protocol (HTTP + WS) -> Pocket-TTS on the host (:8101).
+  # stt-relay: Deepgram-protocol WS tunnel -> stt-shim on jefbox (:8103).
+  # thinking-proxy: injects enable_thinking=false into the voice pipeline's LLM
+  #   requests only; ninfer-serve itself stays at its model-level default.
+  # Both are pure-Python; the worker reaches them by container name.
+  tts-shim:
+    build:
+      context: ./local-shims
+      dockerfile: Dockerfile
+    container_name: aplisay-tts-shim
+    command: ["python", "/app/tts-shim.py"]
+    environment:
+      TTS_SHIM_PORT: "8105"
+      TTS_SHIM_DEFAULT_VOICE: "voice2"   # مرد (voice1 = زن)
+      TTS_UPSTREAM_URL: http://host.docker.internal:8101
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    logging: *logging
+
+  stt-relay:
+    build:
+      context: ./local-shims
+      dockerfile: Dockerfile
+    container_name: aplisay-stt-relay
+    command: ["python", "/app/stt-relay.py"]
+    environment:
+      STT_RELAY_PORT: "8106"
+      STT_SHIM_HOST: 192.168.1.110
+      STT_SHIM_PORT: "8103"
+    restart: unless-stopped
+    logging: *logging
+
+  thinking-proxy:
+    build:
+      context: ./local-shims
+      dockerfile: Dockerfile
+    container_name: aplisay-thinking-proxy
+    command: ["python", "/app/thinking-proxy.py"]
+    environment:
+      PROXY_PORT: "8902"
+      PROXY_UPSTREAM: http://host.docker.internal:8901
+      PROXY_DUMP_BODY: "1"
+      # deepseek* model ids are routed to the real DeepSeek API instead of ninfer.
+      DEEPSEEK_KEY: ${DEEPSEEK_KEY:-}
+      DEEPSEEK_UPSTREAM: https://api.deepseek.com/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     logging: *logging
 
@@ -173,7 +241,10 @@ services:
     ports:
       - target: 8080
         published: ${UI_PORT:-8080}
-        host_ip: *bind
+        # Published on all interfaces so the jefbox reverse proxy
+        # (aplisay.3bodiha.ir) can reach it at 192.168.1.34:8090. Only this
+        # service leaves the loopback; api/livekit/redis stay on 127.0.0.1.
+        host_ip: 0.0.0.0
     depends_on:
       - api
     restart: unless-stopped
@@ -204,11 +275,21 @@ services:
   redis:
     image: redis:7-alpine
     profiles: [sip-livekit]
+    # Published to host localhost so the host-network livekit-sip bridge can
+    # reach it at 127.0.0.1:6379 (it uses network_mode: host).
+    ports:
+      - "127.0.0.1:6379:6379"
     restart: unless-stopped
     logging: *logging
 
   livekit-sip:
-    image: livekit/sip:v1.2.0
+    # Custom build carrying outbound SIP registration (livekit/sip PR #774):
+    # the provider delivers inbound calls to a registered contact (softphone
+    # model) and stock livekit/sip cannot REGISTER (livekit/sip#524). See
+    # tools/livekit-sip-reg/Dockerfile for the pinned source.
+    build:
+      context: ./tools/livekit-sip-reg
+    image: aplisay/livekit-sip:pr774
     profiles: [sip-livekit]
     network_mode: host
     environment:
@@ -221,6 +302,21 @@ services:
         sip_port: 5060
         rtp_port: 10000-20000
         use_external_ip: true
+        # Register with the SIP provider so it delivers inbound calls to this
+        # node (it routes to the registered contact, like MicroSIP did).
+        # TCP is required here: the provider (OpenSIPS) routes an inbound INVITE
+        # to the registered Contact URI, but behind this host's NAT that Contact
+        # port is unreachable — the NAT mapped the outbound REGISTER to a random
+        # external port, and there is no port-forward. Over TCP the provider
+        # delivers the INVITE on the established registration connection instead,
+        # which is exactly how MicroSIP (transport=tcp) received calls with no
+        # port-forward. See livekit/sip PR #774 (pkg/sip/register.go).
+        sip_registrations:
+          - registrar: sip:${LIVEKIT_SIP_OUTBOUND};transport=tcp
+            username: ${LIVEKIT_SIP_USERNAME}
+            password: ${LIVEKIT_SIP_PASSWORD}
+            expiry: 300s
+            keepalive: 20s
     depends_on:
       - redis
       - livekit

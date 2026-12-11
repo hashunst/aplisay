@@ -1,0 +1,23 @@
+{
+ "label": "q1-iter1",
+ "connectMs": 79,
+ "rmsTh": 250,
+ "t0EpochMs": 1796644408894,
+ "speechEndEpochMs": 1796644412196,
+ "pushEndOffsetMs": 4399,
+ "speechEndOffsetWallMs": 3302,
+ "loudFrames": 539,
+ "replySegments": 1,
+ "firstVoiceLatencyMs": 4332,
+ "firstVoiceLatencyFromPushEndMs": 3235,
+ "speechStarts": [
+  {
+   "seg": 1,
+   "startOffsetMs": 4332,
+   "durMs": 6069,
+   "gapBeforeMs": null
+  }
+ ],
+ "replyEndMs": 10381,
+ "totalReplyAudioMs": 6069
+}

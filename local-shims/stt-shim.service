@@ -1,0 +1,17 @@
+[Unit]
+Description=Aplisay local voice pipeline - STT protocol shim (Deepgram WS -> nemotron)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jef
+WorkingDirectory=/home/jef/stt-shim
+ExecStart=/usr/bin/python3 /home/jef/stt-shim/stt-shim.py
+Environment=STT_SHIM_PORT=8103
+Environment=STT_UPSTREAM_URL=http://127.0.0.1:8102
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+{
+ "label": "q3-smoke",
+ "connectMs": 81,
+ "rmsTh": 250,
+ "t0EpochMs": 1796644303295,
+ "speechEndEpochMs": 1796644304979,
+ "pushEndOffsetMs": 2694,
+ "speechEndOffsetWallMs": 1684,
+ "loudFrames": 75,
+ "replySegments": 1,
+ "firstVoiceLatencyMs": 3190,
+ "firstVoiceLatencyFromPushEndMs": 2180,
+ "speechStarts": [
+  {
+   "seg": 1,
+   "startOffsetMs": 3190,
+   "durMs": 1090,
+   "gapBeforeMs": null
+  }
+ ],
+ "replyEndMs": 4260,
+ "totalReplyAudioMs": 1090
+}

@@ -1,0 +1,18 @@
+{
+  "text": "you",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 12.25,
+      "text": "you"
+    }
+  ],
+  "subtitle_cues": [
+    {
+      "start": 0.0,
+      "end": 12.25,
+      "text": "you"
+    }
+  ],
+  "timeline_quality": "native_approximate"
+}
